@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.filetransfer.controller.SettingsController">
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            <Label text="设置" style="-fx-font-weight: bold;">
+                <font><Font size="18"/></font>
+            </Label>
+            
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                
+                <Label text="昵称:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nicknameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                
+                <Label text="传输端口:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="transferPortField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                
+                <Label text="广播端口:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="broadcastPortField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                
+                <Label text="下载路径:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <HBox spacing="5" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                    <TextField fx:id="downloadPathField" HBox.hgrow="ALWAYS"/>
+                    <Button text="浏览" onAction="#browseDownloadPath"/>
+                </HBox>
+                
+                <Label text="最大并发传输:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="maxConcurrentField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="取消" onAction="#cancel"/>
+                <Button text="保存" onAction="#save" style="-fx-background-color: #4a90e2; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

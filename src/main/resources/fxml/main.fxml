@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.filetransfer.controller.MainController">
+    <top>
+        <VBox spacing="5">
+            <padding><Insets top="10" right="10" bottom="5" left="10"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="局域网文件传输助手">
+                    <font><Font size="18"/></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="settingsBtn" text="设置" onAction="#openSettings"/>
+            </HBox>
+            <Label fx:id="statusLabel" text="就绪 - 正在监听端口: 9000" textFill="#555555"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.3">
+            <items>
+                <VBox spacing="5" style="-fx-border-color: #cccccc; -fx-border-radius: 5;">
+                    <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <Label text="在线用户" style="-fx-font-weight: bold;">
+                            <font><Font size="14"/></font>
+                        </Label>
+                        <Button fx:id="refreshBtn" text="刷新" onAction="#refreshUsers"/>
+                    </HBox>
+                    <ListView fx:id="userListView" VBox.vgrow="ALWAYS"/>
+                </VBox>
+                
+                <TabPane>
+                    <tabs>
+                        <Tab text="聊天" closable="false">
+                        <content>
+                        <VBox spacing="5" style="-fx-border-color: #cccccc; -fx-border-radius: 5;">
+                            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                            <HBox spacing="5">
+                                <Label text="当前聊天: " fx:id="chatTargetLabel"/>
+                                <Label fx:id="currentChatUserLabel" text="未选择用户"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <TextArea fx:id="chatArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+                            <HBox spacing="5">
+                                <TextField fx:id="chatInputField" HBox.hgrow="ALWAYS" onAction="#sendChatMessage"/>
+                                <Button text="发送" onAction="#sendChatMessage"/>
+                            </HBox>
+                        </VBox>
+                        </content>
+                        </Tab>
+                        
+                        <Tab text="传输进度" closable="false">
+                        <content>
+                        <VBox spacing="5" style="-fx-border-color: #cccccc; -fx-border-radius: 5;">
+                            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                            <Label text="正在进行的传输" style="-fx-font-weight: bold;">
+                                <font><Font size="14"/></font>
+                            </Label>
+                            <ListView fx:id="transferListView" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                        </content>
+                        </Tab>
+                        
+                        <Tab text="传输历史" closable="false">
+                        <content>
+                        <VBox spacing="5" style="-fx-border-color: #cccccc; -fx-border-radius: 5;">
+                            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                            <Label text="传输历史记录" style="-fx-font-weight: bold;">
+                                <font><Font size="14"/></font>
+                            </Label>
+                            <TableView fx:id="historyTableView" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                        </content>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </items>
+        </SplitPane>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f0f0f0; -fx-padding: 5;">
+            <padding><Insets top="5" right="10" bottom="5" left="10"/></padding>
+            <Label fx:id="bottomStatusLabel" text="在线用户: 0"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="nicknameLabel" text="昵称: User"/>
+        </HBox>
+    </bottom>
+</BorderPane>

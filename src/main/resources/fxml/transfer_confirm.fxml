@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.filetransfer.controller.TransferConfirmController">
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            <Label text="文件传输请求" style="-fx-font-weight: bold;">
+                <font><Font size="16"/></font>
+            </Label>
+            
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                
+                <Label text="发送方:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="senderLabel" text="" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                
+                <Label text="文件名:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="fileNameLabel" text="" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                
+                <Label text="文件大小:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="fileSizeLabel" text="" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="拒绝" onAction="#decline" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                <Button text="接受" onAction="#accept" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
